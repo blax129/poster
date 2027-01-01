@@ -33,6 +33,14 @@ test('application delivery, authorization, and approval flow',async()=>{
  assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Ready to start'})).status,401);
  assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Unsupported status'},admin)).status,400);
  assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Ready to start'},admin)).status,200);
+ const generated=await call('/admin/applications/'+id+'/agreement','POST',{startDate:'2027-01-01'},admin);
+ assert.equal(generated.status,200);
+ assert.equal(generated.data.agreement.startDate,'2027-01-01');
+ assert.equal(generated.data.agreement.firstPayday,'2027-01-08');
+ const pdf=await fetch(`http://127.0.0.1:${port}/api/admin/applications/${id}/agreement/pdf`,{headers:{Authorization:'Bearer '+admin}});
+ assert.equal(pdf.status,200);
+ assert.match(pdf.headers.get('content-type')||'','application/pdf');
+ assert.ok((await pdf.arrayBuffer()).byteLength>1000);
  assert.equal((await call('/me','GET',null,token)).data.application.status,'Ready to start');
  assert.equal((await call('/me','GET',null,token)).data.assignments.length,0);
  }finally{child.kill();await new Promise(r=>child.once('close',r));await new Promise(resolve=>formspree.close(resolve));await rm(dir,{recursive:true,force:true})}

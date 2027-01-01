@@ -36,6 +36,8 @@ Keep `data/portal.sqlite` and its WAL files on persistent storage and back them 
 - Four application sections followed by review and submit. Payment preferences are handled during onboarding, not in the application.
 - Application review remains required. Approved applicants can begin as soon as they are able.
 - The authenticated manager API can mark an applicant `Ready to start` directly. Existing application decisions are not automatically changed.
+- Open the manager workspace at `/?manager=1`. After marking an applicant `Ready to start`, Katherine enters only the start date; the server calculates the first payday as seven days later and generates a branded PDF agreement from the saved application.
+- The manager can download the generated PDF or use the device's native Share sheet. Generated agreements are stored in `data/agreements` alongside the portal database and are not publicly exposed.
 - Hiring contact: Katherine Riordan, call or text +1 (302) 312-5230, katherineriordanppm@gmail.com.
 - Main company website: https://tenantfirstmgt.com. General contact: tenantfirstmgt@gmail.com, +1 (302) 312-5230. General and hiring contacts are labeled separately.
 - Applicant-specific privacy notice at `/privacy.html`, describing actual Formspree delivery, optional portal storage, browser storage, and contact for data requests. No retention period or unverified office address is asserted.
