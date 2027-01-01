@@ -12,12 +12,12 @@ export const sections = [
   {name:'groupRules',label:'How comfortable are you checking and following group posting rules?',options:['Comfortable doing this independently','I can do this with initial guidance','I would need training']},
   {name:'listingSkills',label:'Can you add photos, format a post, edit it, and copy its link?',options:['Yes, I can do all of these','I can do some and would like guidance','I would need help learning these tasks']}
  ]},
- {title:'Availability & work',description:'Complete approximately 12–15 listings each day, Monday through Sunday, including weekends, at times that fit your schedule. Work begins immediately after application approval, with no trial assignments. Tell us whether you can reliably meet the daily workload.',fields:[
+ {title:'Availability & work',description:'Complete approximately 12–15 listings each day, Monday through Sunday, including weekends, at times that fit your schedule. Work can begin as soon as you are able after application approval. Tell us whether you can reliably meet the daily workload.',fields:[
   {name:'employment',label:'What is your current work situation?',options:['Employed full-time','Employed part-time','Self-employed or freelance','Not currently working','Other']},
   {name:'sevenDayAvailability',label:'Can you complete the daily listings Monday through Sunday, including weekends, around your schedule?',options:['Yes, I can meet this seven-day schedule','No, I cannot work every day','I need to discuss my availability with our team']},
   {name:'dailyHours',label:'How much time can you reliably set aside each day?',options:['Less than 1 hour','1–2 hours','2–4 hours','More than 4 hours']},
     {name:'commitments',label:'How would you fit this role around your current work or other commitments?',type:'textarea',max:1500,placeholder:'Skip this question if you have no current work or other commitments.',optional:true},
-  {name:'availability',label:'When can you start after application approval?',options:['Immediately after approval','Within one week','Within two weeks','I would need to agree on a start date']},
+  {name:'availability',label:'When can you start after application approval?',options:['As soon as I am able after approval','Within one week','Within two weeks','I would need to agree on a start date']},
   {name:'workload',label:'Can you consistently manage approximately 12–15 listings every day, including weekends, after approval?',options:['Yes','Yes, with initial guidance','I would like to discuss the workload']}
  ]},
  {title:'Setup & approach',description:'Tell us about your tools, how you would handle the day-to-day work, and which payment method you would prefer to discuss if approved. Do not enter account numbers or other payment details.',fields:[

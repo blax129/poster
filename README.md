@@ -15,7 +15,7 @@ Validated applications are forwarded to Formspree at `https://formspree.io/f/xlj
 
 ## Static hosting
 
-Build with `npm run build` and publish `dist/`. If `/api/applications` is absent (404/405 or an HTML page), the browser sends the application directly to `https://formspree.io/f/xljdvlkp` and displays a delivery confirmation. Formspree must accept browser submissions from your deployed domain. Static-only hosting does not run SQLite, the manager API, or applicant status/trial endpoints; those require the Node server described below. Direct Formspree submissions are stored in Formspree, not the local portal database.
+Build with `npm run build` and publish `dist/`. If `/api/applications` is absent (404/405 or an HTML page), the browser sends the application directly to `https://formspree.io/f/xljdvlkp` and displays a delivery confirmation. Formspree must accept browser submissions from your deployed domain. Static-only hosting does not run SQLite or the manager API; those require the Node server described below. Direct Formspree submissions are stored in Formspree, not the local portal database.
 
 Network failures and server errors do not automatically resend to Formspree, avoiding duplicate deliveries when the original outcome is uncertain.
 
@@ -34,8 +34,8 @@ Keep `data/portal.sqlite` and its WAL files on persistent storage and back them 
 
 - Public role overview: $500–$800/week, temporary, approximately 12–15 listings each day, including weekends, completed around the applicant’s schedule.
 - Four application sections followed by review and submit. Payment preferences are handled during onboarding, not in the application.
-- Application review remains required. Approved applicants start immediately, with no trial stage.
-- The authenticated manager API can mark an applicant `Ready to start` directly. Historical trial records remain stored, but trial assignment/submission endpoints and applicant trial UI are removed. Existing application decisions are not automatically changed.
+- Application review remains required. Approved applicants can begin as soon as they are able.
+- The authenticated manager API can mark an applicant `Ready to start` directly. Existing application decisions are not automatically changed.
 - Hiring contact: Katherine Riordan, call or text +1 (302) 312-5230, katherineriordanppm@gmail.com.
 - Main company website: https://tenantfirstmgt.com. General contact: tenantfirstmgt@gmail.com, +1 (302) 312-5230. General and hiring contacts are labeled separately.
 - Applicant-specific privacy notice at `/privacy.html`, describing actual Formspree delivery, optional portal storage, browser storage, and contact for data requests. No retention period or unverified office address is asserted.

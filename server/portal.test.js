@@ -6,7 +6,7 @@ import {createServer} from 'node:http';
 import {mkdtemp,rm} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-test('application delivery, authorization, and approval without trials',async()=>{
+test('application delivery, authorization, and approval flow',async()=>{
  const dir=await mkdtemp(path.join(os.tmpdir(),'tf-test-')); const port=18379;
  let received,formspreeStatus=200;
  const formspree=createServer((req,res)=>{let body='';req.on('data',chunk=>body+=chunk);req.on('end',()=>{received=JSON.parse(body);res.writeHead(formspreeStatus,{'Content-Type':'application/json'});res.end(JSON.stringify(formspreeStatus<300?{ok:true}:{error:'test failure'}))})});
@@ -31,7 +31,7 @@ test('application delivery, authorization, and approval without trials',async()=
  assert.equal(me.data.application.postingFrequency,answers.postingFrequency);
  assert.equal(me.data.application.employment,answers.employment);
  assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Ready to start'})).status,401);
- assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Approved for trials'},admin)).status,400);
+ assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Unsupported status'},admin)).status,400);
  assert.equal((await call('/admin/applications/'+id,'PATCH',{status:'Ready to start'},admin)).status,200);
  assert.equal((await call('/me','GET',null,token)).data.application.status,'Ready to start');
  assert.equal((await call('/me','GET',null,token)).data.assignments.length,0);
