@@ -22,7 +22,7 @@ const url=s=>{try {const u=new URL(s);return u.protocol==='https:'?u.href:null}c
 const formspreeEndpoint=process.env.FORMSPREE_ENDPOINT??'https://formspree.io/f/xljdvlkp';
 const record=r=>({id:r.id,created:r.created,status:r.status,...JSON.parse(r.data)});
 const assignments=id=>db.prepare('SELECT * FROM assignments WHERE applicant=? ORDER BY rowid').all(id).map(r=>({id:r.id,...JSON.parse(r.data)}));
-const agreementFor=id=>{const r=db.prepare('SELECT * FROM agreements WHERE application=?').get(id);return r?{id:r.id,agreementNo:r.agreement_no,startDate:r.start_date,firstPayday:r.first_payday,created:r.created,...JSON.parse(r.data)}:null};
+const agreementFor=id=>{const r=db.prepare('SELECT * FROM agreements WHERE application=?').get(id);return r?{id:r.id,agreementNo:r.agreement_no,startDate:r.start_date,firstPayday:r.first_payday,created:r.created,file:r.file,...JSON.parse(r.data)}:null};
 const dateOnly=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(`${s}T12:00:00Z`):null;
 const addDays=(s,n)=>{const d=dateOnly(s);if(!d)return null;d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const prettyDate=s=>{const d=dateOnly(s);return d?new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(d):s};
