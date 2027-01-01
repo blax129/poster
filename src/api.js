@@ -17,10 +17,10 @@ export async function api(path,method='GET',body,token){
  const response=await fetch('/api'+path,{method,headers:{Accept:'application/json','Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{})});
  const raw=await response.text();
  const isHtml=/^\s*(?:<!doctype html|<html)/i.test(raw)||response.headers.get('content-type')?.includes('text/html');
- if(response.status===404||response.status===405||(response.ok&&isHtml))throw new ApiUnavailableError('The application portal is not available on this deployment.');
+ if(response.status===404||response.status===405||(response.ok&&isHtml))throw new ApiUnavailableError(`The application portal is not available on this deployment (HTTP ${response.status}).`);
  let data;try{data=JSON.parse(raw)}catch{throw new Error('The server returned an unexpected response. Please try again later or contact us.');}
  if(!response.ok)throw new Error(data?.error||'Unable to complete the request. Please try again.');
- if(!data||typeof data!=='object')throw new Error('The server returned an unexpected response. Please contact us.');
+ if(!data||typeof data!=='object')throw new Error(`The server returned an unexpected response (HTTP ${response.status}). Please contact us.`);
  return data;
 }
 export async function submitApplication(answers){
